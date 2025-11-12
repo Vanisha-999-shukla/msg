@@ -1,0 +1,33 @@
+# Composer
+/vendor/
+composer.lock
+
+# Environment variables
+.env
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.cache
+
+# SQLite database
+database/*.db
+database/*.db-journal
+
+# Uploads (temporary files before S3)
+uploads/*
+!uploads/.gitkeep
+

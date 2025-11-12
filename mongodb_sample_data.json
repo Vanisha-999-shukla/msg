@@ -1,0 +1,105 @@
+[
+  {
+    "quiz_id": "math_class_10_1",
+    "title": "Algebra Basics",
+    "questions": [
+      {
+        "question": "What is (x+2)(x+3)?",
+        "options": [
+          "x² + 5x + 6",
+          "x² + 6x + 5",
+          "x² + 5x + 5",
+          "x² + 6x + 6"
+        ],
+        "correct_answer": "x² + 5x + 6"
+      },
+      {
+        "question": "Simplify: 2x + 3x",
+        "options": [
+          "5",
+          "5x",
+          "x²",
+          "6x"
+        ],
+        "correct_answer": "5x"
+      },
+      {
+        "question": "Solve for x: 2x + 5 = 15",
+        "options": [
+          "x = 5",
+          "x = 10",
+          "x = 7",
+          "x = 8"
+        ],
+        "correct_answer": "x = 5"
+      },
+      {
+        "question": "What is the value of x² when x = 4?",
+        "options": [
+          "8",
+          "16",
+          "12",
+          "20"
+        ],
+        "correct_answer": "16"
+      },
+      {
+        "question": "Factorize: x² - 9",
+        "options": [
+          "(x+3)(x-3)",
+          "(x+9)(x-1)",
+          "(x+3)(x+3)",
+          "(x-3)(x-3)"
+        ],
+        "correct_answer": "(x+3)(x-3)"
+      }
+    ]
+  },
+  {
+    "quiz_id": "math_class_10_2",
+    "title": "Geometry Fundamentals",
+    "questions": [
+      {
+        "question": "What is the sum of angles in a triangle?",
+        "options": [
+          "90°",
+          "180°",
+          "270°",
+          "360°"
+        ],
+        "correct_answer": "180°"
+      },
+      {
+        "question": "What is the area of a circle with radius 7?",
+        "options": [
+          "49π",
+          "14π",
+          "21π",
+          "28π"
+        ],
+        "correct_answer": "49π"
+      },
+      {
+        "question": "How many sides does a hexagon have?",
+        "options": [
+          "5",
+          "6",
+          "7",
+          "8"
+        ],
+        "correct_answer": "6"
+      },
+      {
+        "question": "What is the Pythagorean theorem?",
+        "options": [
+          "a² + b² = c²",
+          "a + b = c",
+          "a² - b² = c²",
+          "a × b = c"
+        ],
+        "correct_answer": "a² + b² = c²"
+      }
+    ]
+  }
+]
+
