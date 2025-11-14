@@ -1,0 +1,35 @@
+═══════════════════════════════════════════════════════════════
+  FILE UPLOAD CHECKLIST FOR FREE HOSTING (NO SSH)
+═══════════════════════════════════════════════════════════════
+
+📁 FOLDERS TO UPLOAD:
+  ✅ includes/          (All files)
+  ✅ pages/             (All files and subfolders)
+  ✅ vendor/            (CRITICAL - All Composer packages)
+  ✅ database/          (Can be empty, will be created)
+  ✅ uploads/            (Can be empty, will be created)
+  ✅ assets/             (If exists)
+
+📄 FILES TO UPLOAD:
+  ✅ index.php
+  ✅ setup.php          (Run once, then delete)
+  ✅ .htaccess          (Important for routing)
+  ✅ composer.json      (For reference)
+  ✅ .env               (Create with MongoDB URI)
+
+🔒 PERMISSIONS TO SET:
+  database/     → 755 (or 777 if needed)
+  uploads/      → 755 (or 777 if needed)
+  .htaccess    → 644
+  All PHP files → 644
+
+❌ FILES TO DELETE AFTER SETUP:
+  setup.php
+  debug_admin.php
+  test_admin_access.php
+
+⚠️  CRITICAL: Make sure vendor/ folder is uploaded!
+   Without it, the site won't work.
+
+═══════════════════════════════════════════════════════════════
+

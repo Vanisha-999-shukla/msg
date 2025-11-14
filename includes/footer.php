@@ -21,6 +21,7 @@
                         <li><a href="<?php echo url('pages/dashboard.php'); ?>" class="text-gray-300 hover:text-[#f99d27] transition-colors">Subjects</a></li>
                         <li><a href="<?php echo url('pages/dashboard.php'); ?>" class="text-gray-300 hover:text-[#f99d27] transition-colors">Quizzes</a></li>
                         <li><a href="<?php echo url('pages/dashboard.php'); ?>" class="text-gray-300 hover:text-[#f99d27] transition-colors">Dashboard</a></li>
+                        <li><a href="<?php echo url('pages/login.php'); ?>" class="text-gray-300 hover:text-[#f99d27] transition-colors flex items-center"><span class="mr-2">⚙️</span> Admin Login</a></li>
                     </ul>
                 </div>
                 

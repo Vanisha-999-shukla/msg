@@ -1,12 +1,52 @@
 <?php
 require_once __DIR__ . '/../../includes/config.php';
 require_once __DIR__ . '/../../includes/db_mysql.php';
-require_once __DIR__ . '/../../includes/db_mongo.php';
 
 requireRole('admin');
 
-$userId = $_SESSION['user_id'];
-$userName = $_SESSION['name'];
+// Try to load MongoDB, but don't fail if it's not available
+$mongoAvailable = false;
+$quizCollection = null;
+$resultsCollection = null;
+
+// Check if MongoDB URI is configured before trying to connect
+require_once __DIR__ . '/../../includes/env_loader.php';
+$mongoUri = getenv('MONGO_URI') ?: ($_ENV['MONGO_URI'] ?? '');
+
+if (!empty($mongoUri)) {
+    // Try to connect to MongoDB without using the db_mongo.php file (which has die())
+    try {
+        require_once __DIR__ . '/../../vendor/autoload.php';
+        
+        // Clean up the URI
+        $mongoUri = trim($mongoUri);
+        if (strpos($mongoUri, '?') !== false) {
+            $mongoUri = strtok($mongoUri, '?');
+        }
+        $mongoUri = rtrim($mongoUri, '/') . '/';
+        
+        // Try to create client with short timeout
+        $client = new MongoDB\Client($mongoUri, [
+            'serverSelectionTimeoutMS' => 3000,
+        ]);
+        
+        // Test connection
+        $db = $client->cbse_data;
+        $quizCollection = $db->quiz_questions;
+        $resultsCollection = $db->results;
+        
+        // If we got here, MongoDB is available
+        $mongoAvailable = true;
+    } catch (Exception $e) {
+        // MongoDB not available, continue without it
+        error_log("MongoDB not available for admin dashboard: " . $e->getMessage());
+    } catch (Error $e) {
+        error_log("MongoDB error for admin dashboard: " . $e->getMessage());
+    }
+}
+
+$userId = $_SESSION['user_id'] ?? null;
+$userName = $_SESSION['name'] ?? 'Admin';
 
 // Fetch statistics
 $totalSubjects = $pdo->query("SELECT COUNT(*) FROM subjects")->fetchColumn();
@@ -31,13 +71,15 @@ try {
 
 // Fetch recent quiz uploads from MongoDB
 $recentQuizzes = [];
-try {
-    $quizzes = $quizCollection->find([], ['sort' => ['uploaded_at' => -1], 'limit' => 5]);
-    foreach ($quizzes as $quiz) {
-        $recentQuizzes[] = $quiz;
+if ($mongoAvailable && isset($quizCollection)) {
+    try {
+        $quizzes = $quizCollection->find([], ['sort' => ['uploaded_at' => -1], 'limit' => 5]);
+        foreach ($quizzes as $quiz) {
+            $recentQuizzes[] = $quiz;
+        }
+    } catch (Exception $e) {
+        // Handle error silently
     }
-} catch (Exception $e) {
-    // Handle error
 }
 
 $pageTitle = 'Admin Dashboard';
@@ -113,7 +155,7 @@ include __DIR__ . '/../../includes/header.php';
                class="bg-gradient-to-r from-green-400 to-emerald-500 text-white rounded-xl shadow-lg p-6 hover:shadow-xl transform hover:scale-105 transition-all duration-300 text-center">
                 <div class="text-5xl mb-3">📄</div>
                 <h3 class="text-xl font-bold mb-2">Upload Study Material</h3>
-                <p class="text-green-50">Upload PDF files to S3</p>
+                <p class="text-green-50">Upload PDF study materials</p>
             </a>
 
             <a href="<?php echo url('pages/admin/upload_questions.php'); ?>" 
@@ -144,7 +186,9 @@ include __DIR__ . '/../../includes/header.php';
                         <?php foreach ($recentMaterials as $material): ?>
                             <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition">
                                 <h3 class="font-semibold text-gray-800"><?php echo e($material['title']); ?></h3>
-                                <p class="text-sm text-gray-600"><?php echo e($material['subject']); ?> - Class <?php echo e($material['class']); ?></p>
+                                <p class="text-sm text-gray-600">
+                                    <?php echo e($material['board'] ?? 'N/A'); ?> - <?php echo e($material['subject']); ?> - Class <?php echo e($material['class']); ?>
+                                </p>
                                 <p class="text-xs text-gray-500 mt-1"><?php echo e($material['uploaded_at']); ?></p>
                             </div>
                         <?php endforeach; ?>
@@ -167,7 +211,9 @@ include __DIR__ . '/../../includes/header.php';
                         ?>
                             <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition">
                                 <h3 class="font-semibold text-gray-800"><?php echo e($quiz['quiz_id'] ?? 'N/A'); ?></h3>
-                                <p class="text-sm text-gray-600"><?php echo e($quiz['subject'] ?? 'N/A'); ?> - Class <?php echo e($quiz['class'] ?? 'N/A'); ?></p>
+                                <p class="text-sm text-gray-600">
+                                    <?php echo e($quiz['board'] ?? 'N/A'); ?> - <?php echo e($quiz['subject'] ?? 'N/A'); ?> - Class <?php echo e($quiz['class'] ?? 'N/A'); ?>
+                                </p>
                                 <p class="text-xs text-gray-500 mt-1"><?php echo $questionCount; ?> questions • <?php echo $uploadDate; ?></p>
                             </div>
                         <?php endforeach; ?>

@@ -5,6 +5,9 @@ composer.lock
 # Environment variables
 .env
 
+# Local configuration (contains sensitive data)
+includes/config_local.php
+
 # IDE
 .idea/
 .vscode/
@@ -23,11 +26,12 @@ Thumbs.db
 *.tmp
 *.cache
 
-# SQLite database
-database/*.db
-database/*.db-journal
-
 # Uploads (temporary files before S3)
 uploads/*
 !uploads/.gitkeep
+
+# Deployment files (keep local, but note for deployment)
+# setup.php - Keep for initial deployment, delete after
+# debug_admin.php - Delete before production
+# test_admin_access.php - Delete before production
 

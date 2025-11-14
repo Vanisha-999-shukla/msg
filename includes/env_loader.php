@@ -40,7 +40,9 @@ function loadEnv($filePath) {
     return true;
 }
 
-// Load .env file from project root
+// Load .env file from project root (optional - won't fail if file doesn't exist)
 $envFile = __DIR__ . '/../.env';
-loadEnv($envFile);
+if (file_exists($envFile)) {
+    loadEnv($envFile);
+}
 

@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 // Fetch unique classes from subjects table for dropdown
 $classes = [];
 try {
-    $classResults = $pdo->query("SELECT DISTINCT class FROM subjects ORDER BY CAST(class AS INTEGER)")->fetchAll(PDO::FETCH_COLUMN);
+    $classResults = $pdo->query("SELECT DISTINCT class FROM subjects ORDER BY class + 0, class")->fetchAll(PDO::FETCH_COLUMN);
     $classes = $classResults;
 } catch (Exception $e) {
     // If class is stored as text, try alphabetical sort

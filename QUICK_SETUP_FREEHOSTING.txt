@@ -1,0 +1,54 @@
+═══════════════════════════════════════════════════════════════
+  QUICK SETUP FOR FREE HOSTING (NO .env SUPPORT)
+═══════════════════════════════════════════════════════════════
+
+📝 STEP 1: Configure Database
+───────────────────────────────────────────────────────────────
+
+Option A: Edit config_local.php (Recommended)
+  1. Copy: includes/config_local.php.example → includes/config_local.php
+  2. Edit includes/config_local.php with your MySQL credentials:
+     - DB_HOST (usually "localhost")
+     - DB_NAME (your database name)
+     - DB_USERNAME (your MySQL username)
+     - DB_PASSWORD (your MySQL password)
+
+Option B: Edit .htaccess
+  1. Open .htaccess file
+  2. Uncomment SetEnv lines
+  3. Add your credentials
+
+───────────────────────────────────────────────────────────────
+
+📝 STEP 2: Configure MongoDB
+───────────────────────────────────────────────────────────────
+
+Add MongoDB URI to:
+  - config_local.php: define('MONGO_URI', 'mongodb+srv://...');
+  - OR .htaccess: SetEnv MONGO_URI "mongodb+srv://..."
+
+───────────────────────────────────────────────────────────────
+
+📝 STEP 3: Upload Files
+───────────────────────────────────────────────────────────────
+
+Upload ALL files including:
+  ✅ vendor/ folder (CRITICAL!)
+  ✅ includes/config_local.php (if using Option A)
+  ✅ .htaccess file
+  ✅ All PHP files and folders
+
+───────────────────────────────────────────────────────────────
+
+📝 STEP 4: Run Setup
+───────────────────────────────────────────────────────────────
+
+Visit: yourdomain.com/setup.php
+Follow the wizard to initialize database.
+
+───────────────────────────────────────────────────────────────
+
+✅ DONE! Your app is ready!
+
+═══════════════════════════════════════════════════════════════
+

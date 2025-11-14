@@ -10,7 +10,7 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY class, name LIMIT 12")-
 ?>
 
 <!-- Hero Section -->
-<section class="relative bg-gradient-to-r from-[#f99d27] via-orange-400 to-yellow-400 text-white overflow-hidden">
+<section class="relative bg-gradient-to-r from-[#f99d27] via-orange-400 to-yellow-400 text-white overflow-hidden pt-24 md:pt-28">
     <!-- Animated Background Elements -->
     <div class="absolute inset-0 overflow-hidden">
         <div class="absolute top-20 left-10 w-20 h-20 bg-white opacity-20 rounded-full animate-bounce"></div>

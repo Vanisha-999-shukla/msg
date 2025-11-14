@@ -71,9 +71,30 @@ foreach ($quizzes as $quiz) {
 }
 $upcomingQuizzes = array_slice($upcomingQuizzes, 0, 6);
 
+// Show access error if redirected from admin page
+if (isset($_SESSION['access_error'])) {
+    $accessError = $_SESSION['access_error'];
+    unset($_SESSION['access_error']);
+}
+
 $pageTitle = 'Dashboard';
 include __DIR__ . '/../includes/header.php';
 ?>
+
+<?php if (isset($accessError)): ?>
+    <div class="max-w-4xl mx-auto px-4 py-4">
+        <div class="bg-red-50 border-2 border-red-200 text-red-700 px-6 py-4 rounded-xl mb-4 shadow-lg">
+            <div class="flex items-center">
+                <span class="text-3xl mr-3">⚠️</span>
+                <div>
+                    <p class="font-bold text-lg">Access Denied</p>
+                    <p><?php echo e($accessError); ?></p>
+                    <p class="text-sm mt-2">Please make sure you're logged in with an admin account.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
 
 <!-- Dashboard Top Navigation
 <nav class="bg-white shadow-md sticky top-0 z-40 border-b border-gray-200">
@@ -262,18 +283,45 @@ include __DIR__ . '/../includes/header.php';
             </div>
 
             <?php if ($role === 'admin'): ?>
-                <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
+                <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl shadow-md p-6 border-2 border-purple-200">
                     <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                        <span class="text-2xl mr-2">⚙️</span> Admin Panel
+                        <span class="text-2xl mr-2">⚙️</span> Admin Portal
                     </h3>
-                    <a href="<?php echo url('pages/admin.php'); ?>"
-                        class="block w-full text-center bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300">
-                        Manage Content →
-                    </a>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <a href="<?php echo url('pages/admin/dashboard.php'); ?>"
+                            class="block text-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-purple-600 hover:to-indigo-500 transition-all duration-300 shadow-lg">
+                            📊 Admin Dashboard
+                        </a>
+                        <a href="<?php echo url('pages/admin.php'); ?>"
+                            class="block text-center bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg">
+                            ⚙️ Manage Content
+                        </a>
+                    </div>
                 </div>
             <?php endif; ?>
         </div>
     </div>
+
+    <!-- Subjects Section -->
+    <?php if (!empty($subjects)): ?>
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
+                <span class="text-3xl mr-2">📚</span> Explore Subjects
+            </h2>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <?php foreach (array_slice($subjects, 0, 8) as $subject): ?>
+                    <a href="<?php echo url('pages/subject.php?id=' . $subject['id']); ?>"
+                        class="bg-white rounded-xl shadow-md p-5 hover:shadow-xl transition-all duration-300 border border-gray-100 transform hover:scale-105 text-center">
+                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-3xl mx-auto mb-3">
+                            📖
+                        </div>
+                        <h3 class="font-bold text-gray-800 mb-1"><?php echo e($subject['name']); ?></h3>
+                        <p class="text-sm text-gray-500">Class <?php echo e($subject['class']); ?></p>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
 
     <!-- Upcoming Quizzes / Recommendations -->
     <div class="mb-6">
@@ -326,27 +374,6 @@ include __DIR__ . '/../includes/header.php';
             </div>
         <?php endif; ?>
     </div>
-
-    <!-- Subjects Section -->
-    <?php if (!empty($subjects)): ?>
-        <div class="mb-6">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-                <span class="text-3xl mr-2">📚</span> Explore Subjects
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <?php foreach (array_slice($subjects, 0, 8) as $subject): ?>
-                    <a href="<?php echo url('pages/subject.php?id=' . $subject['id']); ?>"
-                        class="bg-white rounded-xl shadow-md p-5 hover:shadow-xl transition-all duration-300 border border-gray-100 transform hover:scale-105 text-center">
-                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-3xl mx-auto mb-3">
-                            📖
-                        </div>
-                        <h3 class="font-bold text-gray-800 mb-1"><?php echo e($subject['name']); ?></h3>
-                        <p class="text-sm text-gray-500">Class <?php echo e($subject['class']); ?></p>
-                    </a>
-                <?php endforeach; ?>
-            </div>
-        </div>
-    <?php endif; ?>
 </div>
 
 <!-- Footer -->

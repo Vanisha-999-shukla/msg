@@ -17,9 +17,14 @@ if (!defined('BASE_URL')) {
     // Get the script directory
     $scriptDir = dirname($_SERVER['SCRIPT_NAME'] ?? '/');
 
-    // If we're in pages/ or includes/, go up one level
+    // If we're in pages/ or includes/, walk up until we leave those directories
     if (strpos($scriptDir, '/pages') !== false || strpos($scriptDir, '/includes') !== false) {
-        $scriptDir = dirname($scriptDir);
+        do {
+            $scriptDir = dirname($scriptDir);
+        } while (
+            $scriptDir !== '/' && $scriptDir !== '.' &&
+            (strpos($scriptDir, '/pages') !== false || strpos($scriptDir, '/includes') !== false)
+        );
     }
 
     // Normalize the path
@@ -66,7 +71,11 @@ function requireLogin()
 function requireRole($requiredRole)
 {
     requireLogin();
-    if (getUserRole() !== $requiredRole) {
+    $currentRole = getUserRole();
+    if ($currentRole !== $requiredRole) {
+        // Log the access attempt for debugging
+        error_log("Access denied: User role '{$currentRole}' does not match required role '{$requiredRole}'");
+        $_SESSION['access_error'] = "Access denied. Required role: {$requiredRole}, Your role: {$currentRole}";
         header('Location: ' . url('pages/dashboard.php'));
         exit;
     }

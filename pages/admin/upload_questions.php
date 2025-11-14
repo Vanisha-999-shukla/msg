@@ -2,7 +2,6 @@
 require_once __DIR__ . '/../../includes/config.php';
 require_once __DIR__ . '/../../includes/db_mysql.php';
 require_once __DIR__ . '/../../includes/db_mongo.php';
-require_once __DIR__ . '/../../includes/s3_config.php';
 
 requireRole('admin');
 
@@ -22,13 +21,14 @@ if (!is_dir($uploadDir)) {
 
 // Handle Excel file upload
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_questions'])) {
+    $board = trim($_POST['board'] ?? '');
     $subject = trim($_POST['subject'] ?? '');
     $class = trim($_POST['class'] ?? '');
     $uploadedBy = $_SESSION['email'] ?? $_SESSION['name'];
 
     // Validation
-    if (empty($subject) || empty($class)) {
-        $error = 'Subject and Class are required.';
+    if (empty($board) || empty($subject) || empty($class)) {
+        $error = 'Board, Subject, and Class are required.';
     } elseif (!isset($_FILES['excel_file']) || $_FILES['excel_file']['error'] !== UPLOAD_ERR_OK) {
         $error = 'Please select a valid Excel file.';
     } else {
@@ -52,12 +52,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_questions'])) 
 
                 // Move uploaded file
                 if (move_uploaded_file($fileTmpPath, $localFilePath)) {
-                    // Optional: Upload backup to S3
-                    $s3BackupUrl = '';
-                    if ($s3Enabled && $s3) {
-                        $s3Key = 'excel-backups/' . $class . '/' . $subject . '/' . $uniqueFileName;
-                        $s3BackupUrl = uploadToS3($localFilePath, $s3Key);
-                    }
 
                     // Parse Excel file
                     try {
@@ -116,18 +110,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_questions'])) 
                             unlink($localFilePath);
                         } else {
                             // Generate quiz ID
-                            $quizId = strtolower($subject) . '_class_' . $class . '_' . date('Y') . '_' . uniqid();
+                            $quizId = strtolower($board) . '_' . strtolower($subject) . '_class_' . $class . '_' . date('Y') . '_' . uniqid();
 
                             // Save to MongoDB
                             $quizDocument = [
                                 'quiz_id' => $quizId,
+                                'board' => $board,
                                 'subject' => $subject,
                                 'class' => $class,
                                 'questions' => $questions,
                                 'uploaded_by' => $uploadedBy,
                                 'uploaded_at' => new MongoDB\BSON\UTCDateTime(),
-                                'total_questions' => count($questions),
-                                'excel_backup_url' => $s3BackupUrl ?: ''
+                                'total_questions' => count($questions)
                             ];
 
                             $result = $quizCollection->insertOne($quizDocument);
@@ -161,9 +155,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['upload_questions'])) 
     }
 }
 
-// Fetch subjects and classes for dropdown
+// Fetch boards, subjects, and classes for dropdown
+$boards = ['CBSE', 'ICSE', 'State Board', 'IGCSE', 'IB'];
 $subjects = $pdo->query("SELECT DISTINCT name FROM subjects ORDER BY name")->fetchAll(PDO::FETCH_COLUMN);
-$classes = $pdo->query("SELECT DISTINCT class FROM subjects ORDER BY CAST(class AS INTEGER)")->fetchAll(PDO::FETCH_COLUMN);
+$classes = $pdo->query("SELECT DISTINCT class FROM subjects ORDER BY class + 0, class")->fetchAll(PDO::FETCH_COLUMN);
 
 $pageTitle = 'Upload MCQs';
 include __DIR__ . '/../../includes/header.php';
@@ -237,19 +232,19 @@ include __DIR__ . '/../../includes/header.php';
             <?php endif; ?>
 
             <form method="POST" action="" enctype="multipart/form-data" class="space-y-6">
-                <!-- Subject -->
+                <!-- Board -->
                 <div>
-                    <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
-                        <span class="text-xl mr-2">📖</span> Subject
+                    <label for="board" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                        <span class="text-xl mr-2">🏛️</span> Board
                     </label>
-                    <select id="subject" 
-                            name="subject" 
+                    <select id="board" 
+                            name="board" 
                             required
                             class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-300 bg-white">
-                        <option value="">Select Subject</option>
-                        <?php foreach ($subjects as $subjectOption): ?>
-                            <option value="<?php echo e($subjectOption); ?>" <?php echo (($_POST['subject'] ?? '') === $subjectOption) ? 'selected' : ''; ?>>
-                                <?php echo e($subjectOption); ?>
+                        <option value="">Select Board</option>
+                        <?php foreach ($boards as $boardOption): ?>
+                            <option value="<?php echo e($boardOption); ?>" <?php echo (($_POST['board'] ?? '') === $boardOption) ? 'selected' : ''; ?>>
+                                <?php echo e($boardOption); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -268,6 +263,24 @@ include __DIR__ . '/../../includes/header.php';
                         <?php foreach ($classes as $classOption): ?>
                             <option value="<?php echo e($classOption); ?>" <?php echo (($_POST['class'] ?? '') === $classOption) ? 'selected' : ''; ?>>
                                 Class <?php echo e($classOption); ?>
+                            </option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+
+                <!-- Subject -->
+                <div>
+                    <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2 flex items-center">
+                        <span class="text-xl mr-2">📖</span> Subject
+                    </label>
+                    <select id="subject" 
+                            name="subject" 
+                            required
+                            class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-300 bg-white">
+                        <option value="">Select Subject</option>
+                        <?php foreach ($subjects as $subjectOption): ?>
+                            <option value="<?php echo e($subjectOption); ?>" <?php echo (($_POST['subject'] ?? '') === $subjectOption) ? 'selected' : ''; ?>>
+                                <?php echo e($subjectOption); ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -302,13 +315,6 @@ include __DIR__ . '/../../includes/header.php';
                 </button>
             </form>
 
-            <?php if (!$s3Enabled): ?>
-                <div class="mt-6 bg-yellow-50 border-2 border-yellow-200 rounded-xl p-4">
-                    <p class="text-sm text-yellow-800">
-                        <strong>Note:</strong> AWS S3 is not configured. Excel backups will not be stored in S3.
-                    </p>
-                </div>
-            <?php endif; ?>
         </div>
     </div>
 </div>

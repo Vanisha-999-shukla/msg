@@ -174,7 +174,7 @@ Run migration:
 php migrate_study_materials.php
 ```
 
-This creates the `study_materials` table in SQLite.
+This ensures the `study_materials` table exists in MySQL.
 
 ## Usage Workflow
 
@@ -194,16 +194,8 @@ This creates the `study_materials` table in SQLite.
 
 /includes/
   s3_config.php          - AWS S3 configuration
-  db_mysql.php           - SQLite/MySQL connection
+  db_mysql.php           - MySQL database connection
   db_mongo.php           - MongoDB connection
 
 /uploads/                - Temporary file storage (before S3)
 ```
-
-## Notes
-
-- If S3 is not configured, files are stored locally in `uploads/`
-- Excel files are validated row-by-row; invalid rows are skipped
-- Random quizzes provide unlimited practice opportunities
-- All uploads are logged with admin email/name
-

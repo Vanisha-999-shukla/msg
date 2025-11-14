@@ -5,24 +5,31 @@
 ### 1. Install Composer Dependencies
 
 ```bash
-cd /Users/utkrisht/Projects/mcg
+cd /path/to/mcg_mysql
 composer install
 ```
 
-### 2. Setup SQLite Database
+### 2. Setup MySQL Database
 
-Initialize the database with one command:
+1. Create the database (via phpMyAdmin or MySQL CLI):
+   ```sql
+   CREATE DATABASE cbse_app CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+   ```
 
-```bash
-php init_database.php
-```
+2. Configure database credentials using one of the supported methods:
+   - `.env` file
+   - `includes/config_local.php`
+   - `.htaccess` `SetEnv` directives
 
-This will:
-- Create `database/cbse_app.db` file
-- Create all required tables (users, subjects, quiz_meta)
-- Insert sample subjects and admin user
+3. Initialize the schema and seed data:
+   ```bash
+   php init_database.php
+   ```
 
-**No configuration needed!** SQLite is file-based and works out of the box.
+4. (Optional) Reset the default admin password hash:
+   ```bash
+   php reset_admin_password.php
+   ```
 
 **Default Admin Account:**
 - Email: `admin@cbse.com`
@@ -30,7 +37,7 @@ This will:
 
 ⚠️ **Important:** Change the admin password after first login!
 
-### 4. Setup MongoDB Atlas
+### 3. Setup MongoDB Atlas
 
 1. **Create Account**: Go to [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas)
 
@@ -162,12 +169,6 @@ Visit: http://localhost:8000
 - Check if IP is whitelisted
 - Ensure database user password is correct
 - Test connection in MongoDB Compass
-
-### SQLite Connection Error
-- Ensure PHP SQLite3 extension is enabled (usually included by default)
-- Check if `database/` directory exists and is writable
-- Verify database file exists: `database/cbse_app.db`
-- Run `php init_database.php` to recreate the database
 
 ### Session Issues
 - Ensure `session_start()` is called (handled automatically)
