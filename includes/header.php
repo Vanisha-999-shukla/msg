@@ -71,13 +71,14 @@
                             <span>CBSE Learner</span>
                         </a>
                         <div class="hidden md:flex space-x-6 items-center">
-                            <a href="<?php echo url(); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Home</a>
-                            <a href="<?php echo url('pages/dashboard.php'); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Subjects</a>
-                            <a href="<?php echo url('pages/dashboard.php'); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Quizzes</a>
+                            <a href="<?php echo url('pages/dashboard.php'); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Home</a>
+                            <a href="<?php echo url('pages/subjects.php'); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Subjects</a>
+                            <a href="<?php echo url('pages/quizzes.php'); ?>" class="hover:text-yellow-200 font-semibold transition-colors duration-300">Quizzes</a>
                             <?php if (isLoggedIn()): ?>
                                 <?php if (getUserRole() === 'admin'): ?>
                                     <a href="<?php echo url('pages/admin/dashboard.php'); ?>" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full font-semibold transition-all duration-300">⚙️ Admin</a>
                                 <?php endif; ?>
+                                <a href="<?php echo url('pages/profile.php'); ?>" class="text-yellow-100 hover:text-yellow-200 font-semibold transition-colors duration-300">Profile</a>
                                 <span class="text-yellow-100 px-3 py-1 bg-white/20 rounded-full text-sm"><?php echo e($_SESSION['name'] ?? 'User'); ?></span>
                                 <a href="<?php echo url('pages/logout.php'); ?>" class="bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full font-semibold transition-all duration-300">Logout</a>
                             <?php else: ?>
@@ -90,13 +91,14 @@
                     </div>
                     <!-- Mobile Menu -->
                     <div id="mobileMenu" class="hidden md:hidden mt-4 pb-4 space-y-3">
-                        <a href="<?php echo url(); ?>" class="block hover:text-yellow-200 font-semibold">Home</a>
-                        <a href="<?php echo url('pages/dashboard.php'); ?>" class="block hover:text-yellow-200 font-semibold">Subjects</a>
-                        <a href="<?php echo url('pages/dashboard.php'); ?>" class="block hover:text-yellow-200 font-semibold">Quizzes</a>
+                        <a href="<?php echo url('pages/dashboard.php'); ?>" class="block hover:text-yellow-200 font-semibold">Home</a>
+                        <a href="<?php echo url('pages/subjects.php'); ?>" class="block hover:text-yellow-200 font-semibold">Subjects</a>
+                        <a href="<?php echo url('pages/quizzes.php'); ?>" class="block hover:text-yellow-200 font-semibold">Quizzes</a>
                         <?php if (isLoggedIn()): ?>
                             <?php if (getUserRole() === 'admin'): ?>
                                 <a href="<?php echo url('pages/admin/dashboard.php'); ?>" class="block bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full font-semibold mb-2">⚙️ Admin</a>
                             <?php endif; ?>
+                            <a href="<?php echo url('pages/profile.php'); ?>" class="block text-yellow-100 hover:text-yellow-200 font-semibold mb-2">Profile</a>
                             <span class="block text-yellow-100"><?php echo e($_SESSION['name'] ?? 'User'); ?></span>
                             <a href="<?php echo url('pages/logout.php'); ?>" class="block bg-white/20 hover:bg-white/30 px-4 py-2 rounded-full font-semibold">Logout</a>
                         <?php else: ?>

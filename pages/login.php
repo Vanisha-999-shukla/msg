@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($email) || empty($password)) {
         $error = 'Email and password are required.';
     } else {
-        $stmt = $pdo->prepare("SELECT id, name, email, password, role FROM users WHERE email = ?");
+        $stmt = $pdo->prepare("SELECT id, name, email, password, role, class, board FROM users WHERE email = ?");
         $stmt->execute([$email]);
         $user = $stmt->fetch();
 
@@ -27,6 +27,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['name'] = $user['name'];
             $_SESSION['email'] = $user['email'];
             $_SESSION['role'] = $user['role'];
+            $_SESSION['class'] = $user['class'] ?? null;
+            $_SESSION['board'] = $user['board'] ?? null;
 
             // Redirect based on role
             header('Location: ' . url('pages/dashboard.php'));

@@ -9,15 +9,32 @@ $role = getUserRole();
 $userId = $_SESSION['user_id'];
 $userName = $_SESSION['name'];
 $userEmail = $_SESSION['email'] ?? '';
+$userClass = $_SESSION['class'] ?? null;
 
-// Fetch subjects
-$subjects = $pdo->query("SELECT * FROM subjects ORDER BY class, name")->fetchAll();
+// Fetch subjects filtered by user's class (if available)
+if ($userClass) {
+    $stmt = $pdo->prepare("SELECT * FROM subjects WHERE class = ? ORDER BY name");
+    $stmt->execute([$userClass]);
+    $subjects = $stmt->fetchAll();
+} else {
+    $subjects = $pdo->query("SELECT * FROM subjects ORDER BY CAST(class AS UNSIGNED), name")->fetchAll();
+}
 
-// Fetch available quizzes
-$quizzes = $pdo->query("SELECT qm.*, s.name as subject_name, s.class 
-                        FROM quiz_meta qm 
-                        JOIN subjects s ON qm.subject_id = s.id 
-                        ORDER BY s.class, s.name")->fetchAll();
+// Fetch available quizzes filtered by user's class (if available)
+if ($userClass) {
+    $stmt = $pdo->prepare("SELECT qm.*, s.name as subject_name, s.class 
+                            FROM quiz_meta qm 
+                            JOIN subjects s ON qm.subject_id = s.id 
+                            WHERE s.class = ?
+                            ORDER BY s.name, qm.title");
+    $stmt->execute([$userClass]);
+    $quizzes = $stmt->fetchAll();
+} else {
+    $quizzes = $pdo->query("SELECT qm.*, s.name as subject_name, s.class 
+                            FROM quiz_meta qm 
+                            JOIN subjects s ON qm.subject_id = s.id 
+                            ORDER BY CAST(s.class AS UNSIGNED), s.name")->fetchAll();
+}
 
 // Fetch user's quiz results from MongoDB
 $userResults = [];
@@ -382,7 +399,7 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                     Explore Subjects
                 </h2>
-                <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
+                <a href="<?php echo url('pages/subjects.php'); ?>" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
                     View All <span class="text-lg">→</span>
                 </a>
             </div>
@@ -423,7 +440,7 @@ include __DIR__ . '/../includes/header.php';
                 </div>
                 Recommended Quizzes
             </h2>
-            <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
+            <a href="<?php echo url('pages/quizzes.php'); ?>" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
                 View All <span class="text-lg">→</span>
             </a>
         </div>
