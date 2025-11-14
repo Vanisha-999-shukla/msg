@@ -33,11 +33,11 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY class, name LIMIT 12")-
                     From Class 1 to 12, explore notes, question papers, and interactive quizzes designed just for you!
                 </p>
                 <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
-                    <a href="<?php echo url('pages/register.php'); ?>"
+                    <a href="<?php echo isLoggedIn() ? url('pages/dashboard.php') : url('pages/register.php'); ?>"
                         class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-8 py-4 rounded-full font-bold text-lg shadow-lg transform hover:scale-105 transition-all duration-300 animate-pulse">
                         🚀 Start Learning
                     </a>
-                    <a href="<?php echo url('pages/login.php'); ?>"
+                    <a href="<?php echo isLoggedIn() ? url('pages/dashboard.php') : url('pages/login.php'); ?>"
                         class="inline-block bg-white text-[#f99d27] px-8 py-4 rounded-full font-bold text-lg shadow-lg border-2 border-white hover:bg-orange-50 transform hover:scale-105 transition-all duration-300">
                         📝 Take a Quiz
                     </a>
@@ -244,14 +244,21 @@ $subjects = $pdo->query("SELECT * FROM subjects ORDER BY class, name LIMIT 12")-
         <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Start Learning?</h2>
         <p class="text-xl mb-8 text-orange-50">Join thousands of students already learning with us!</p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="<?php echo url('pages/register.php'); ?>"
-                class="inline-block bg-white text-[#f99d27] px-10 py-4 rounded-full font-bold text-lg shadow-xl transform hover:scale-110 transition-all duration-300">
-                🎯 Create Free Account
-            </a>
-            <a href="<?php echo url('pages/login.php'); ?>"
-                class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl transform hover:scale-110 transition-all duration-300">
-                🔑 Login
-            </a>
+            <?php if (isLoggedIn()): ?>
+                <a href="<?php echo url('pages/dashboard.php'); ?>"
+                    class="inline-block bg-white text-[#f99d27] px-10 py-4 rounded-full font-bold text-lg shadow-xl transform hover:scale-110 transition-all duration-300">
+                    🎯 Go to Dashboard
+                </a>
+            <?php else: ?>
+                <a href="<?php echo url('pages/register.php'); ?>"
+                    class="inline-block bg-white text-[#f99d27] px-10 py-4 rounded-full font-bold text-lg shadow-xl transform hover:scale-110 transition-all duration-300">
+                    🎯 Create Free Account
+                </a>
+                <a href="<?php echo url('pages/login.php'); ?>"
+                    class="inline-block bg-emerald-500 hover:bg-emerald-600 text-white px-10 py-4 rounded-full font-bold text-lg shadow-xl transform hover:scale-110 transition-all duration-300">
+                    🔑 Login
+                </a>
+            <?php endif; ?>
         </div>
     </div>
 </section>

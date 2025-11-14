@@ -152,150 +152,220 @@ include __DIR__ . '/../includes/header.php';
 <!-- Main Dashboard Content -->
 <div class="container mx-auto px-4 py-6">
     <!-- Welcome Section -->
-    <div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-sky-500 text-white rounded-2xl p-8 mb-6 shadow-xl relative overflow-hidden">
-        <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
-        <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
+    <div class="bg-gradient-to-r from-[#f99d27] via-orange-400 to-yellow-400 text-white rounded-3xl p-8 md:p-10 mb-8 shadow-2xl relative overflow-hidden border-4 border-white/20">
+        <!-- Decorative Elements -->
+        <div class="absolute top-0 right-0 w-72 h-72 bg-white opacity-10 rounded-full -mr-36 -mt-36 blur-2xl"></div>
+        <div class="absolute bottom-0 left-0 w-56 h-56 bg-white opacity-10 rounded-full -ml-28 -mb-28 blur-2xl"></div>
+        <div class="absolute top-10 right-10 w-32 h-32 bg-yellow-200 opacity-20 rounded-full blur-xl"></div>
+        <div class="absolute bottom-10 left-10 w-24 h-24 bg-orange-200 opacity-20 rounded-full blur-xl"></div>
+
         <div class="relative z-10">
-            <div class="flex items-center justify-between flex-wrap gap-4">
-                <div>
-                    <p class="text-lg text-indigo-100 mb-2"><?php echo $greeting; ?>, <?php echo e($userName); ?> 👋</p>
-                    <h1 class="text-3xl md:text-4xl font-bold mb-2">Welcome Back!</h1>
-                    <p class="text-indigo-100 text-lg">Keep learning and tracking your progress.</p>
-                    <p class="text-sm text-indigo-200 mt-2"><?php echo date('l, F j, Y'); ?></p>
+            <div class="flex items-center justify-between flex-wrap gap-6">
+                <div class="flex-1">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-16 h-16 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center text-4xl shadow-lg">
+                            👋
+                        </div>
+                        <div>
+                            <p class="text-lg md:text-xl text-orange-50 font-semibold mb-1"><?php echo $greeting; ?>,</p>
+                            <h1 class="text-3xl md:text-5xl font-bold text-white mb-2"><?php echo e($userName); ?>!</h1>
+                        </div>
+                    </div>
+                    <p class="text-orange-50 text-lg md:text-xl mb-3 font-medium">Keep learning and tracking your progress 📈</p>
+                    <div class="flex items-center gap-4 text-orange-100">
+                        <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                            <span class="text-xl">📅</span>
+                            <span class="text-sm font-semibold"><?php echo date('l, F j'); ?></span>
+                        </div>
+                        <div class="flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-2 rounded-full">
+                            <span class="text-xl">⏰</span>
+                            <span class="text-sm font-semibold"><?php echo date('g:i A'); ?></span>
+                        </div>
+                    </div>
                 </div>
-                <div class="text-6xl md:text-7xl opacity-80">📚</div>
+                <div class="hidden lg:block relative">
+                    <div class="text-8xl md:text-9xl opacity-90 animate-pulse">🎓</div>
+                    <div class="absolute -top-4 -right-4 text-4xl animate-bounce">⭐</div>
+                    <div class="absolute -bottom-4 -left-4 text-3xl animate-pulse">✨</div>
+                </div>
             </div>
         </div>
     </div>
 
     <!-- Quick Stats Cards -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
         <!-- Total Quizzes Taken -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 transform hover:scale-105">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-lg flex items-center justify-center text-2xl">
-                    🧠
+        <div class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-2 border-orange-100 transform hover:scale-105 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-[#f99d27]/10 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-300"></div>
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        🧠
+                    </div>
+                    <span class="text-xs font-bold text-[#f99d27] bg-orange-100 px-3 py-1 rounded-full border border-orange-200">+<?php echo $totalQuizzesTaken; ?></span>
                 </div>
-                <span class="text-xs font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-full">+<?php echo $totalQuizzesTaken; ?></span>
+                <p class="text-4xl font-bold text-gray-800 mb-1"><?php echo $totalQuizzesTaken; ?></p>
+                <p class="text-sm font-semibold text-gray-600">Quizzes Taken</p>
             </div>
-            <p class="text-3xl font-bold text-gray-800 mb-1"><?php echo $totalQuizzesTaken; ?></p>
-            <p class="text-sm text-gray-500">Quizzes Taken</p>
         </div>
 
         <!-- Badges Earned -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 transform hover:scale-105">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-lg flex items-center justify-center text-2xl">
-                    🏆
+        <div class="bg-gradient-to-br from-white to-yellow-50/50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-2 border-yellow-100 transform hover:scale-105 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-400/10 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-300"></div>
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        🏆
+                    </div>
+                    <span class="text-xs font-bold text-yellow-600 bg-yellow-100 px-3 py-1 rounded-full border border-yellow-200">New</span>
                 </div>
-                <span class="text-xs font-semibold text-yellow-600 bg-yellow-50 px-2 py-1 rounded-full">New</span>
+                <p class="text-4xl font-bold text-gray-800 mb-1"><?php echo $badgesEarned; ?></p>
+                <p class="text-sm font-semibold text-gray-600">Badges Earned</p>
             </div>
-            <p class="text-3xl font-bold text-gray-800 mb-1"><?php echo $badgesEarned; ?></p>
-            <p class="text-sm text-gray-500">Badges Earned</p>
         </div>
 
         <!-- Study Hours -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 transform hover:scale-105">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center text-2xl">
-                    ⏰
+        <div class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-2 border-orange-100 transform hover:scale-105 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-orange-400/10 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-300"></div>
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-400 to-[#f99d27] rounded-xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        ⏰
+                    </div>
+                    <span class="text-xs font-bold text-orange-600 bg-orange-100 px-3 py-1 rounded-full border border-orange-200">Active</span>
                 </div>
-                <span class="text-xs font-semibold text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">Active</span>
+                <p class="text-4xl font-bold text-gray-800 mb-1"><?php echo $studyHours; ?></p>
+                <p class="text-sm font-semibold text-gray-600">Study Hours</p>
             </div>
-            <p class="text-3xl font-bold text-gray-800 mb-1"><?php echo $studyHours; ?></p>
-            <p class="text-sm text-gray-500">Study Hours</p>
         </div>
 
         <!-- Average Score -->
-        <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 transform hover:scale-105">
-            <div class="flex items-center justify-between mb-4">
-                <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-lg flex items-center justify-center text-2xl">
-                    📈
+        <div class="bg-gradient-to-br from-white to-yellow-50/50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-2 border-yellow-100 transform hover:scale-105 relative overflow-hidden group">
+            <div class="absolute top-0 right-0 w-20 h-20 bg-yellow-400/10 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-300"></div>
+            <div class="relative z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#f99d27] to-yellow-500 rounded-xl flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300">
+                        📈
+                    </div>
+                    <span class="text-xs font-bold <?php echo $averageScore >= 80 ? 'text-green-600 bg-green-100 border-green-200' : ($averageScore >= 60 ? 'text-yellow-600 bg-yellow-100 border-yellow-200' : 'text-red-600 bg-red-100 border-red-200'); ?> px-3 py-1 rounded-full border">
+                        <?php echo $averageScore >= 80 ? 'Great' : ($averageScore >= 60 ? 'Good' : 'Improve'); ?>
+                    </span>
                 </div>
-                <span class="text-xs font-semibold <?php echo $averageScore >= 80 ? 'text-green-600 bg-green-50' : ($averageScore >= 60 ? 'text-yellow-600 bg-yellow-50' : 'text-red-600 bg-red-50'); ?> px-2 py-1 rounded-full">
-                    <?php echo $averageScore >= 80 ? 'Great' : ($averageScore >= 60 ? 'Good' : 'Improve'); ?>
-                </span>
+                <p class="text-4xl font-bold text-gray-800 mb-1"><?php echo $averageScore; ?>%</p>
+                <p class="text-sm font-semibold text-gray-600">Average Score</p>
             </div>
-            <p class="text-3xl font-bold text-gray-800 mb-1"><?php echo $averageScore; ?>%</p>
-            <p class="text-sm text-gray-500">Average Score</p>
         </div>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
         <!-- Recent Activities / Quizzes -->
         <div class="lg:col-span-2">
-            <div class="bg-white rounded-xl shadow-md p-6 border border-gray-100">
-                <div class="flex items-center justify-between mb-6">
-                    <h2 class="text-xl font-bold text-gray-800 flex items-center">
-                        <span class="text-2xl mr-2">📊</span> Recent Activities
-                    </h2>
-                    <a href="#" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold">View All →</a>
-                </div>
-
-                <?php if (empty($userResults)): ?>
-                    <div class="text-center py-12">
-                        <div class="text-5xl mb-4">📝</div>
-                        <p class="text-gray-500 mb-4">No quiz results yet</p>
-                        <a href="<?php echo url('pages/dashboard.php'); ?>"
-                            class="inline-block bg-gradient-to-r from-indigo-500 to-purple-600 text-white px-6 py-2 rounded-lg font-semibold hover:from-purple-600 hover:to-indigo-500 transition-all duration-300">
-                            Take Your First Quiz
+            <div class="bg-gradient-to-br from-white to-orange-50/30 rounded-2xl shadow-xl p-6 md:p-8 border-2 border-orange-100 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-40 h-40 bg-[#f99d27]/5 rounded-full -mr-20 -mt-20"></div>
+                <div class="relative z-10">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800 flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-xl flex items-center justify-center text-2xl mr-3 shadow-lg">
+                                📊
+                            </div>
+                            Recent Activities
+                        </h2>
+                        <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
+                            View All <span class="text-lg">→</span>
                         </a>
                     </div>
-                <?php else: ?>
-                    <div class="space-y-4">
-                        <?php foreach (array_slice($userResults, 0, 5) as $result):
-                            $percentage = isset($result['total']) && $result['total'] > 0 ? round(($result['score'] / $result['total']) * 100) : 0;
-                            $colorClass = $percentage >= 80 ? 'from-green-400 to-emerald-500' : ($percentage >= 60 ? 'from-yellow-400 to-orange-500' : 'from-red-400 to-pink-500');
-                        ?>
-                            <div class="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-all duration-200 border border-gray-200">
-                                <div class="flex-1">
-                                    <h3 class="font-semibold text-gray-800 mb-1"><?php echo e($result['quiz_id'] ?? 'Quiz'); ?></h3>
-                                    <div class="flex items-center space-x-4 text-sm text-gray-600">
-                                        <span>Score: <strong class="text-gray-800"><?php echo e($result['score'] ?? 0); ?>/<?php echo e($result['total'] ?? 0); ?></strong></span>
-                                        <span>•</span>
-                                        <span><?php echo e($result['date'] ?? 'N/A'); ?></span>
-                                    </div>
-                                    <div class="mt-2 w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                                        <div class="bg-gradient-to-r <?php echo $colorClass; ?> h-2 rounded-full transition-all duration-500"
-                                            style="width: <?php echo $percentage; ?>%"></div>
-                                    </div>
-                                </div>
-                                <a href="<?php echo url('pages/quiz.php?id=' . ($result['quiz_id'] ?? '')); ?>"
-                                    class="ml-4 text-sm text-white bg-indigo-500 hover:bg-indigo-600 px-4 py-2 rounded-lg font-semibold transition-all duration-200 whitespace-nowrap">
-                                    Retake
-                                </a>
+
+                    <?php if (empty($userResults)): ?>
+                        <div class="text-center py-16">
+                            <div class="w-24 h-24 bg-gradient-to-br from-[#f99d27]/20 to-orange-100 rounded-full flex items-center justify-center text-5xl mx-auto mb-6">
+                                📝
                             </div>
-                        <?php endforeach; ?>
-                    </div>
-                <?php endif; ?>
+                            <p class="text-gray-600 mb-2 font-semibold text-lg">No quiz results yet</p>
+                            <p class="text-gray-500 mb-6 text-sm">Start your learning journey by taking your first quiz!</p>
+                            <a href="<?php echo url('pages/dashboard.php'); ?>"
+                                class="inline-block bg-gradient-to-r from-[#f99d27] to-orange-500 text-white px-8 py-3 rounded-xl font-bold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg transform hover:scale-105">
+                                🚀 Take Your First Quiz
+                            </a>
+                        </div>
+                    <?php else: ?>
+                        <div class="space-y-4">
+                            <?php foreach (array_slice($userResults, 0, 5) as $result):
+                                $percentage = isset($result['total']) && $result['total'] > 0 ? round(($result['score'] / $result['total']) * 100) : 0;
+                                $colorClass = $percentage >= 80 ? 'from-green-400 to-emerald-500' : ($percentage >= 60 ? 'from-[#f99d27] to-orange-500' : 'from-red-400 to-pink-500');
+                                $badgeIcon = $percentage >= 80 ? '🏆' : ($percentage >= 60 ? '⭐' : '📚');
+                            ?>
+                                <div class="flex items-center justify-between p-5 bg-white rounded-xl hover:shadow-lg transition-all duration-300 border-2 border-orange-100 group">
+                                    <div class="flex items-center gap-4 flex-1">
+                                        <div class="w-14 h-14 bg-gradient-to-br <?php echo $colorClass; ?> rounded-xl flex items-center justify-center text-2xl shadow-md group-hover:scale-110 transition-transform duration-300">
+                                            <?php echo $badgeIcon; ?>
+                                        </div>
+                                        <div class="flex-1">
+                                            <h3 class="font-bold text-gray-800 mb-2 text-lg"><?php echo e($result['quiz_id'] ?? 'Quiz'); ?></h3>
+                                            <div class="flex items-center gap-4 text-sm text-gray-600 mb-3">
+                                                <span class="flex items-center gap-1">
+                                                    <span class="text-[#f99d27]">📊</span>
+                                                    <strong class="text-gray-800"><?php echo e($result['score'] ?? 0); ?>/<?php echo e($result['total'] ?? 0); ?></strong>
+                                                </span>
+                                                <span class="text-gray-400">•</span>
+                                                <span class="flex items-center gap-1">
+                                                    <span class="text-[#f99d27]">📅</span>
+                                                    <?php echo e($result['date'] ?? 'N/A'); ?>
+                                                </span>
+                                            </div>
+                                            <div class="w-full bg-gray-200 rounded-full h-3 overflow-hidden shadow-inner">
+                                                <div class="bg-gradient-to-r <?php echo $colorClass; ?> h-3 rounded-full transition-all duration-500 shadow-sm flex items-center justify-end pr-1"
+                                                    style="width: <?php echo $percentage; ?>%">
+                                                    <span class="text-xs font-bold text-white"><?php echo $percentage; ?>%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <a href="<?php echo url('pages/quiz.php?id=' . ($result['quiz_id'] ?? '')); ?>"
+                                        class="ml-4 text-sm text-white bg-gradient-to-r from-[#f99d27] to-orange-500 hover:from-orange-500 hover:to-[#f99d27] px-5 py-2.5 rounded-xl font-bold transition-all duration-300 whitespace-nowrap shadow-md hover:shadow-lg transform hover:scale-105">
+                                        🔄 Retake
+                                    </a>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
+                </div>
             </div>
         </div>
 
         <!-- Motivation / Leaderboard Section -->
         <div>
-            <div class="bg-gradient-to-br from-sky-50 to-indigo-50 rounded-xl p-6 border-2 border-sky-100 mb-6">
-                <div class="text-center">
-                    <div class="text-5xl mb-4">💪</div>
-                    <p class="text-gray-700 italic text-lg font-medium leading-relaxed">
+            <div class="bg-gradient-to-br from-[#f99d27]/10 via-orange-50/50 to-yellow-50/50 rounded-2xl p-6 md:p-8 border-2 border-orange-200 mb-6 shadow-lg relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-32 h-32 bg-yellow-200/20 rounded-full -mr-16 -mt-16"></div>
+                <div class="relative z-10 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-full flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg">
+                        💪
+                    </div>
+                    <p class="text-gray-800 italic text-lg md:text-xl font-semibold leading-relaxed">
                         "<?php echo $randomQuote; ?>"
                     </p>
                 </div>
             </div>
 
             <?php if ($role === 'admin'): ?>
-                <div class="bg-gradient-to-r from-purple-50 to-indigo-50 rounded-xl shadow-md p-6 border-2 border-purple-200">
-                    <h3 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
-                        <span class="text-2xl mr-2">⚙️</span> Admin Portal
-                    </h3>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <a href="<?php echo url('pages/admin/dashboard.php'); ?>"
-                            class="block text-center bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-3 px-4 rounded-lg font-semibold hover:from-purple-600 hover:to-indigo-500 transition-all duration-300 shadow-lg">
-                            📊 Admin Dashboard
-                        </a>
-                        <a href="<?php echo url('pages/admin.php'); ?>"
-                            class="block text-center bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-3 px-4 rounded-lg font-semibold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg">
-                            ⚙️ Manage Content
-                        </a>
+                <div class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-xl p-6 border-2 border-orange-200 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-[#f99d27]/10 rounded-full -mr-12 -mt-12"></div>
+                    <div class="relative z-10">
+                        <h3 class="text-xl font-bold text-gray-800 mb-5 flex items-center">
+                            <div class="w-12 h-12 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-xl flex items-center justify-center text-2xl mr-3 shadow-lg">
+                                ⚙️
+                            </div>
+                            Admin Portal
+                        </h3>
+                        <div class="grid grid-cols-1 gap-3">
+                            <a href="<?php echo url('pages/admin/dashboard.php'); ?>"
+                                class="block text-center bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-3.5 px-4 rounded-xl font-bold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                📊 Admin Dashboard
+                            </a>
+                            <a href="<?php echo url('pages/admin.php'); ?>"
+                                class="block text-center bg-gradient-to-r from-orange-400 to-yellow-400 text-white py-3.5 px-4 rounded-xl font-bold hover:from-yellow-400 hover:to-orange-400 transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                ⚙️ Manage Content
+                            </a>
+                        </div>
                     </div>
                 </div>
             <?php endif; ?>
@@ -304,19 +374,40 @@ include __DIR__ . '/../includes/header.php';
 
     <!-- Subjects Section -->
     <?php if (!empty($subjects)): ?>
-        <div class="mb-6">
-            <h2 class="text-2xl font-bold text-gray-800 mb-6 flex items-center">
-                <span class="text-3xl mr-2">📚</span> Explore Subjects
-            </h2>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                <?php foreach (array_slice($subjects, 0, 8) as $subject): ?>
+        <div class="mb-8">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl md:text-3xl font-bold text-gray-800 flex items-center">
+                    <div class="w-14 h-14 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-2xl flex items-center justify-center text-3xl mr-4 shadow-lg">
+                        📚
+                    </div>
+                    Explore Subjects
+                </h2>
+                <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
+                    View All <span class="text-lg">→</span>
+                </a>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+                <?php
+                $subjectIcons = [
+                    'Mathematics' => '🔢',
+                    'Science' => '🧪',
+                    'English' => '📖',
+                    'Social Studies' => '🌍',
+                    'default' => '📚'
+                ];
+                foreach (array_slice($subjects, 0, 8) as $subject):
+                    $icon = $subjectIcons[$subject['name']] ?? $subjectIcons['default'];
+                ?>
                     <a href="<?php echo url('pages/subject.php?id=' . $subject['id']); ?>"
-                        class="bg-white rounded-xl shadow-md p-5 hover:shadow-xl transition-all duration-300 border border-gray-100 transform hover:scale-105 text-center">
-                        <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl flex items-center justify-center text-3xl mx-auto mb-3">
-                            📖
+                        class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-lg p-6 hover:shadow-2xl transition-all duration-300 border-2 border-orange-100 transform hover:scale-105 text-center group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-16 h-16 bg-[#f99d27]/5 rounded-full -mr-8 -mt-8 group-hover:scale-150 transition-transform duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="w-20 h-20 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-2xl flex items-center justify-center text-4xl mx-auto mb-4 shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                <?php echo $icon; ?>
+                            </div>
+                            <h3 class="font-bold text-gray-800 mb-2 text-lg"><?php echo e($subject['name']); ?></h3>
+                            <p class="text-sm font-semibold text-[#f99d27] bg-orange-100 px-3 py-1 rounded-full inline-block">Class <?php echo e($subject['class']); ?></p>
                         </div>
-                        <h3 class="font-bold text-gray-800 mb-1"><?php echo e($subject['name']); ?></h3>
-                        <p class="text-sm text-gray-500">Class <?php echo e($subject['class']); ?></p>
                     </a>
                 <?php endforeach; ?>
             </div>
@@ -324,51 +415,62 @@ include __DIR__ . '/../includes/header.php';
     <?php endif; ?>
 
     <!-- Upcoming Quizzes / Recommendations -->
-    <div class="mb-6">
+    <div class="mb-8">
         <div class="flex items-center justify-between mb-6">
-            <h2 class="text-2xl font-bold text-gray-800 flex items-center">
-                <span class="text-3xl mr-2">🚀</span> Recommended Quizzes
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800 flex items-center">
+                <div class="w-14 h-14 bg-gradient-to-br from-[#f99d27] to-orange-500 rounded-2xl flex items-center justify-center text-3xl mr-4 shadow-lg">
+                    🚀
+                </div>
+                Recommended Quizzes
             </h2>
-            <a href="#" class="text-sm text-indigo-600 hover:text-indigo-800 font-semibold">View All →</a>
+            <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-bold hover:underline flex items-center gap-1">
+                View All <span class="text-lg">→</span>
+            </a>
         </div>
 
         <?php if (empty($upcomingQuizzes) && empty($quizzes)): ?>
-            <div class="bg-white rounded-xl shadow-md p-8 text-center border border-gray-100">
-                <div class="text-5xl mb-4">📚</div>
-                <p class="text-gray-500 mb-4">No quizzes available yet</p>
+            <div class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-xl p-12 text-center border-2 border-orange-100">
+                <div class="w-24 h-24 bg-gradient-to-br from-[#f99d27]/20 to-orange-100 rounded-full flex items-center justify-center text-5xl mx-auto mb-6">
+                    📚
+                </div>
+                <p class="text-gray-600 mb-2 font-semibold text-lg">No quizzes available yet</p>
+                <p class="text-gray-500 text-sm">Check back soon for new quizzes!</p>
             </div>
         <?php else: ?>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
                 <?php
                 $displayQuizzes = !empty($upcomingQuizzes) ? $upcomingQuizzes : array_slice($quizzes, 0, 6);
                 $subjectColors = [
-                    'Mathematics' => 'from-blue-500 to-indigo-600',
-                    'Science' => 'from-green-500 to-emerald-600',
-                    'English' => 'from-rose-500 to-pink-600',
-                    'Social Studies' => 'from-purple-500 to-violet-600',
-                    'default' => 'from-gray-500 to-gray-600'
+                    'Mathematics' => 'from-[#f99d27] to-orange-500',
+                    'Science' => 'from-orange-400 to-yellow-400',
+                    'English' => 'from-yellow-400 to-orange-300',
+                    'Social Studies' => 'from-[#f99d27] to-yellow-500',
+                    'default' => 'from-orange-400 to-[#f99d27]'
                 ];
                 foreach ($displayQuizzes as $quiz):
                     $colorClass = $subjectColors[$quiz['subject_name']] ?? $subjectColors['default'];
                 ?>
-                    <div class="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 p-6 border border-gray-100 transform hover:scale-105">
-                        <div class="flex items-start justify-between mb-4">
-                            <div class="w-14 h-14 bg-gradient-to-br <?php echo $colorClass; ?> rounded-xl flex items-center justify-center text-2xl text-white shadow-lg">
-                                <?php
-                                $icons = ['Mathematics' => '🔢', 'Science' => '🧪', 'English' => '📖', 'Social Studies' => '🌍'];
-                                echo $icons[$quiz['subject_name']] ?? '📚';
-                                ?>
+                    <div class="bg-gradient-to-br from-white to-orange-50/50 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 p-6 border-2 border-orange-100 transform hover:scale-105 group relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-20 h-20 bg-[#f99d27]/5 rounded-full -mr-10 -mt-10 group-hover:scale-150 transition-transform duration-300"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-start justify-between mb-4">
+                                <div class="w-16 h-16 bg-gradient-to-br <?php echo $colorClass; ?> rounded-2xl flex items-center justify-center text-3xl text-white shadow-lg group-hover:scale-110 transition-transform duration-300">
+                                    <?php
+                                    $icons = ['Mathematics' => '🔢', 'Science' => '🧪', 'English' => '📖', 'Social Studies' => '🌍'];
+                                    echo $icons[$quiz['subject_name']] ?? '📚';
+                                    ?>
+                                </div>
+                                <span class="bg-gradient-to-r from-[#f99d27] to-orange-500 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">
+                                    Class <?php echo e($quiz['class']); ?>
+                                </span>
                             </div>
-                            <span class="bg-indigo-100 text-indigo-600 px-3 py-1 rounded-full text-xs font-semibold">
-                                Class <?php echo e($quiz['class']); ?>
-                            </span>
+                            <h3 class="text-xl font-bold text-gray-800 mb-2"><?php echo e($quiz['title']); ?></h3>
+                            <p class="text-sm text-gray-600 mb-5 font-semibold"><?php echo e($quiz['subject_name']); ?></p>
+                            <a href="<?php echo url('pages/quiz.php?id=' . $quiz['id']); ?>"
+                                class="block w-full text-center bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-3 px-4 rounded-xl font-bold hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:scale-105">
+                                🎯 Start Now →
+                            </a>
                         </div>
-                        <h3 class="text-lg font-bold text-gray-800 mb-2"><?php echo e($quiz['title']); ?></h3>
-                        <p class="text-sm text-gray-600 mb-4"><?php echo e($quiz['subject_name']); ?></p>
-                        <a href="<?php echo url('pages/quiz.php?id=' . $quiz['id']); ?>"
-                            class="block w-full text-center bg-gradient-to-r from-green-400 to-emerald-500 text-white py-2.5 px-4 rounded-lg font-semibold hover:from-emerald-500 hover:to-green-400 transition-all duration-300 shadow-md hover:shadow-lg">
-                            Start Now →
-                        </a>
                     </div>
                 <?php endforeach; ?>
             </div>

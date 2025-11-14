@@ -41,40 +41,40 @@ $pageTitle = 'Login';
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="min-h-screen bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 py-12 px-4">
+<div class="min-h-screen bg-gradient-to-br from-[#f99d27]/10 via-orange-50/50 via-yellow-50/50 to-white py-12 px-4 pt-24 md:pt-28">
     <div class="max-w-6xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
             <!-- Left Side: Illustration -->
             <div class="hidden lg:block">
-                <div class="bg-gradient-to-br from-blue-400 to-indigo-600 rounded-3xl p-12 shadow-2xl text-white relative overflow-hidden">
+                <div class="bg-gradient-to-br from-[#f99d27] via-orange-400 to-yellow-400 rounded-3xl p-12 shadow-2xl text-white relative overflow-hidden">
                     <div class="absolute top-0 right-0 w-64 h-64 bg-white opacity-10 rounded-full -mr-32 -mt-32"></div>
                     <div class="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-10 rounded-full -ml-24 -mb-24"></div>
                     <div class="relative z-10">
                         <div class="text-center mb-8">
                             <div class="text-8xl mb-6">🎓</div>
                             <h2 class="text-4xl font-bold mb-4">Welcome Back!</h2>
-                            <p class="text-xl text-blue-100">Continue your learning journey</p>
+                            <p class="text-xl text-orange-50">Continue your learning journey</p>
                         </div>
                         <div class="space-y-4">
                             <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
                                 <span class="text-3xl mr-4">📚</span>
                                 <div>
                                     <p class="font-semibold">Study Materials</p>
-                                    <p class="text-sm text-blue-100">Access comprehensive notes</p>
+                                    <p class="text-sm text-orange-50">Access comprehensive notes</p>
                                 </div>
                             </div>
                             <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
                                 <span class="text-3xl mr-4">🧠</span>
                                 <div>
                                     <p class="font-semibold">Interactive Quizzes</p>
-                                    <p class="text-sm text-blue-100">Test your knowledge</p>
+                                    <p class="text-sm text-orange-50">Test your knowledge</p>
                                 </div>
                             </div>
                             <div class="flex items-center bg-white/20 backdrop-blur-sm rounded-lg p-4">
                                 <span class="text-3xl mr-4">📊</span>
                                 <div>
                                     <p class="font-semibold">Track Progress</p>
-                                    <p class="text-sm text-blue-100">Monitor your achievements</p>
+                                    <p class="text-sm text-orange-50">Monitor your achievements</p>
                                 </div>
                             </div>
                         </div>
@@ -110,7 +110,7 @@ include __DIR__ . '/../includes/header.php';
                                 name="email"
                                 required
                                 placeholder="your.email@example.com"
-                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-300"
+                                class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#f99d27] focus:border-[#f99d27] transition-all duration-300"
                                 value="<?php echo e($_POST['email'] ?? ''); ?>">
                         </div>
 
@@ -125,7 +125,7 @@ include __DIR__ . '/../includes/header.php';
                                     name="password"
                                     required
                                     placeholder="Enter your password"
-                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-400 focus:border-blue-400 transition-all duration-300 pr-12">
+                                    class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#f99d27] focus:border-[#f99d27] transition-all duration-300 pr-12">
                                 <button type="button"
                                     onclick="togglePassword()"
                                     class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700 focus:outline-none">
@@ -136,12 +136,12 @@ include __DIR__ . '/../includes/header.php';
 
                         <!-- Forgot Password Link -->
                         <div class="text-right">
-                            <a href="#" class="text-sm text-blue-600 hover:text-blue-800 font-semibold">Forgot Password?</a>
+                            <a href="#" class="text-sm text-[#f99d27] hover:text-orange-600 font-semibold">Forgot Password?</a>
                         </div>
 
                         <!-- Submit Button -->
                         <button type="submit"
-                            class="w-full bg-gradient-to-r from-blue-400 to-indigo-500 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-indigo-500 hover:to-blue-400 focus:outline-none focus:ring-4 focus:ring-blue-300 transition-all duration-300 shadow-lg transform hover:scale-105">
+                            class="w-full bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-orange-500 hover:to-[#f99d27] focus:outline-none focus:ring-4 focus:ring-orange-300 transition-all duration-300 shadow-lg transform hover:scale-105">
                             🚀 Login
                         </button>
                     </form>
@@ -151,7 +151,7 @@ include __DIR__ . '/../includes/header.php';
                         <p class="text-gray-600">
                             Don't have an account?
                             <a href="<?php echo url('pages/register.php'); ?>"
-                                class="text-blue-600 hover:text-blue-800 font-bold hover:underline">
+                                class="text-[#f99d27] hover:text-orange-600 font-bold hover:underline">
                                 Register here
                             </a>
                         </p>

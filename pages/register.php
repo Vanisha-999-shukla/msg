@@ -59,7 +59,7 @@ $pageTitle = 'Register';
 include __DIR__ . '/../includes/header.php';
 ?>
 
-<div class="min-h-screen bg-gradient-to-br from-green-400 via-emerald-500 to-teal-500 py-12 px-4">
+<div class="min-h-screen bg-gradient-to-br from-[#f99d27]/10 via-orange-50/50 via-yellow-50/50 to-white py-12 px-4 pt-24 md:pt-28">
     <div class="max-w-2xl mx-auto">
         <!-- Success Message -->
         <?php if ($success): ?>
@@ -68,7 +68,7 @@ include __DIR__ . '/../includes/header.php';
                 <h2 class="text-3xl font-bold text-gray-800 mb-4">Registration Successful!</h2>
                 <p class="text-xl text-gray-600 mb-6"><?php echo e($success); ?></p>
                 <a href="<?php echo url('pages/login.php'); ?>" 
-                   class="inline-block bg-gradient-to-r from-green-400 to-emerald-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:from-emerald-500 hover:to-green-400 transition-all duration-300 shadow-lg transform hover:scale-105">
+                   class="inline-block bg-gradient-to-r from-[#f99d27] to-orange-500 text-white px-8 py-3 rounded-xl font-bold text-lg hover:from-orange-500 hover:to-[#f99d27] transition-all duration-300 shadow-lg transform hover:scale-105">
                     Go to Login →
                 </a>
             </div>
@@ -103,7 +103,7 @@ include __DIR__ . '/../includes/header.php';
                            name="name" 
                            required 
                            placeholder="Enter your full name"
-                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all duration-300"
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#f99d27] focus:border-[#f99d27] transition-all duration-300"
                            value="<?php echo e($_POST['name'] ?? ''); ?>">
                 </div>
 
@@ -117,7 +117,7 @@ include __DIR__ . '/../includes/header.php';
                            name="email" 
                            required 
                            placeholder="your.email@example.com"
-                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-green-400 focus:border-green-400 transition-all duration-300"
+                           class="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-[#f99d27] focus:border-[#f99d27] transition-all duration-300"
                            value="<?php echo e($_POST['email'] ?? ''); ?>">
                 </div>
 
@@ -216,7 +216,7 @@ include __DIR__ . '/../includes/header.php';
 
                 <!-- Submit Button -->
                 <button type="submit" 
-                        class="w-full bg-gradient-to-r from-yellow-400 to-orange-500 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-orange-500 hover:to-yellow-400 focus:outline-none focus:ring-4 focus:ring-yellow-300 transition-all duration-300 shadow-xl transform hover:scale-105 mt-6">
+                        class="w-full bg-gradient-to-r from-[#f99d27] to-orange-500 text-white py-4 px-6 rounded-xl font-bold text-lg hover:from-orange-500 hover:to-[#f99d27] focus:outline-none focus:ring-4 focus:ring-orange-300 transition-all duration-300 shadow-xl transform hover:scale-105 mt-6">
                     <span class="text-2xl mr-2">✨</span> Create Account
                 </button>
             </form>
@@ -226,7 +226,7 @@ include __DIR__ . '/../includes/header.php';
                 <p class="text-gray-600">
                     Already have an account?
                     <a href="<?php echo url('pages/login.php'); ?>" 
-                       class="text-green-600 hover:text-green-800 font-bold hover:underline">
+                       class="text-[#f99d27] hover:text-orange-600 font-bold hover:underline">
                         Login here
                     </a>
                 </p>
@@ -235,17 +235,17 @@ include __DIR__ . '/../includes/header.php';
 
         <!-- Benefits Section -->
         <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+            <div class="bg-gradient-to-br from-[#f99d27]/20 to-orange-100/50 backdrop-blur-sm rounded-xl p-4 text-center border border-[#f99d27]/30">
                 <div class="text-3xl mb-2">📚</div>
-                <p class="font-semibold">Free Access</p>
+                <p class="font-semibold text-gray-800">Free Access</p>
             </div>
-            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+            <div class="bg-gradient-to-br from-[#f99d27]/20 to-orange-100/50 backdrop-blur-sm rounded-xl p-4 text-center border border-[#f99d27]/30">
                 <div class="text-3xl mb-2">🎯</div>
-                <p class="font-semibold">Track Progress</p>
+                <p class="font-semibold text-gray-800">Track Progress</p>
             </div>
-            <div class="bg-white/20 backdrop-blur-sm rounded-xl p-4 text-center text-white">
+            <div class="bg-gradient-to-br from-[#f99d27]/20 to-orange-100/50 backdrop-blur-sm rounded-xl p-4 text-center border border-[#f99d27]/30">
                 <div class="text-3xl mb-2">🏆</div>
-                <p class="font-semibold">Earn Badges</p>
+                <p class="font-semibold text-gray-800">Earn Badges</p>
             </div>
         </div>
     </div>
