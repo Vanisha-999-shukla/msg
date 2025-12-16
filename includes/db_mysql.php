@@ -29,13 +29,13 @@ $port = getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ??
     (defined('DB_PORT') ? DB_PORT : '3306'));
 
 $dbname = getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ??
-    (defined('DB_NAME') ? DB_NAME : 'cbse_app'));
+    (defined('DB_NAME') ? DB_NAME : 'defaultdb'));
 
 $username = getenv('DB_USERNAME') ?: ($_ENV['DB_USERNAME'] ??
-    (defined('DB_USERNAME') ? DB_USERNAME : 'root'));
+    (defined('DB_USERNAME') ? DB_USERNAME : 'rebelshub'));
 
 $password = getenv('DB_PASSWORD') ?: ($_ENV['DB_PASSWORD'] ??
-    (defined('DB_PASSWORD') ? DB_PASSWORD : ''));
+    (defined('DB_PASSWORD') ? DB_PASSWORD : 'Strong@123'));
 
 try {
     $port = $port ?: '3306';
