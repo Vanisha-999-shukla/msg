@@ -42,21 +42,23 @@ $totalQuizzesTaken = 0;
 $totalScore = 0;
 $totalQuestions = 0;
 $badgesEarned = 0;
-try {
-    $results = $resultsCollection->find(['user_id' => (int)$userId], ['sort' => ['date' => -1], 'limit' => 10]);
-    foreach ($results as $result) {
-        $userResults[] = $result;
-        $totalQuizzesTaken++;
-        $totalScore += $result['score'] ?? 0;
-        $totalQuestions += $result['total'] ?? 0;
-        // Award badge for high scores
-        if (isset($result['score']) && isset($result['total']) && $result['total'] > 0) {
-            $percentage = ($result['score'] / $result['total']) * 100;
-            if ($percentage >= 90) $badgesEarned++;
+if ($resultsCollection) {
+    try {
+        $results = $resultsCollection->find(['user_id' => (int)$userId], ['sort' => ['date' => -1], 'limit' => 10]);
+        foreach ($results as $result) {
+            $userResults[] = $result;
+            $totalQuizzesTaken++;
+            $totalScore += $result['score'] ?? 0;
+            $totalQuestions += $result['total'] ?? 0;
+            // Award badge for high scores
+            if (isset($result['score']) && isset($result['total']) && $result['total'] > 0) {
+                $percentage = ($result['score'] / $result['total']) * 100;
+                if ($percentage >= 90) $badgesEarned++;
+            }
         }
+    } catch (Exception $e) {
+        // Handle error silently
     }
-} catch (Exception $e) {
-    // Handle error silently
 }
 
 $averageScore = $totalQuestions > 0 ? round(($totalScore / $totalQuestions) * 100) : 0;

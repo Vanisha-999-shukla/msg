@@ -1,0 +1,51 @@
+{
+  "quiz_id": "math_class_10_1",
+  "title": "Algebra Basics",
+  "subject": "Mathematics",
+  "class": "10",
+  "board": "CBSE",
+  "total_questions": 5,
+  "time_limit": 15,
+  "questions": [
+    {
+      "id": 1,
+      "question": "Solve for x: 2x + 5 = 13",
+      "type": "multiple_choice",
+      "options": ["x = 2", "x = 3", "x = 4", "x = 5"],
+      "correct_answer": "x = 4",
+      "explanation": "2x + 5 = 13 → 2x = 8 → x = 4"
+    },
+    {
+      "id": 2,
+      "question": "What is the value of (3² + 4²)^(1/2)?",
+      "type": "multiple_choice",
+      "options": ["5", "7", "25", "49"],
+      "correct_answer": "5",
+      "explanation": "(9 + 16)^(1/2) = 25^(1/2) = 5 (Pythagorean theorem)"
+    },
+    {
+      "id": 3,
+      "question": "Factorize: x² - 9",
+      "type": "multiple_choice",
+      "options": ["(x - 3)(x + 3)", "(x - 9)(x + 1)", "(x - 3)²", "(x + 3)²"],
+      "correct_answer": "(x - 3)(x + 3)",
+      "explanation": "x² - 9 is a difference of squares: x² - 3² = (x - 3)(x + 3)"
+    },
+    {
+      "id": 4,
+      "question": "If 3x = 27, what is the value of x?",
+      "type": "multiple_choice",
+      "options": ["x = 6", "x = 9", "x = 3", "x = 12"],
+      "correct_answer": "x = 9",
+      "explanation": "3x = 27 → x = 27/3 → x = 9"
+    },
+    {
+      "id": 5,
+      "question": "Solve: 5(x - 2) = 20",
+      "type": "multiple_choice",
+      "options": ["x = 2", "x = 4", "x = 6", "x = 8"],
+      "correct_answer": "x = 6",
+      "explanation": "5(x - 2) = 20 → x - 2 = 4 → x = 6"
+    }
+  ]
+}

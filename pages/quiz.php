@@ -54,15 +54,19 @@ if ($isRandom && $subject && $class) {
         $error = 'Quiz not found.';
     } else {
         // Fetch quiz questions from MongoDB
-        try {
-            $mongoQuizId = $quizMeta['mongo_quiz_id'];
-            $quizData = $quizCollection->findOne(['quiz_id' => $mongoQuizId]);
+        if (!$quizCollection) {
+            $error = 'MongoDB connection not available. Quiz functionality is currently disabled.';
+        } else {
+            try {
+                $mongoQuizId = $quizMeta['mongo_quiz_id'];
+                $quizData = $quizCollection->findOne(['quiz_id' => $mongoQuizId]);
 
-            if (!$quizData) {
-                $error = 'Quiz questions not found in database.';
+                if (!$quizData) {
+                    $error = 'Quiz questions not found in database.';
+                }
+            } catch (Exception $e) {
+                $error = 'Error loading quiz: ' . $e->getMessage();
             }
-        } catch (Exception $e) {
-            $error = 'Error loading quiz: ' . $e->getMessage();
         }
     }
 } else {

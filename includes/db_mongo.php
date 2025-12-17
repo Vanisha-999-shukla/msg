@@ -27,30 +27,36 @@ $mongoUri = getenv('MONGO_URI') ?:
             ($_ENV['MONGO_URI'] ?? 
             (defined('MONGO_URI') ? MONGO_URI : ''));
 
+$mongoConnection = null;
+$db = null;
+$quizCollection = null;
+$resultsCollection = null;
+
 if (empty($mongoUri)) {
-    die("MongoDB connection failed: MONGO_URI not set.\n\nPlease configure MongoDB URI using one of these methods:\n1. .env file: MONGO_URI=mongodb+srv://...\n2. includes/config_local.php: define('MONGO_URI', 'mongodb+srv://...');\n3. .htaccess: SetEnv MONGO_URI \"mongodb+srv://...\"\n\nGet your connection string from MongoDB Atlas Dashboard.");
-}
+    // MongoDB is optional - app can work with MySQL only
+    error_log("MongoDB not configured. Quiz functionality will be limited. To enable MongoDB:\n1. .env file: MONGO_URI=mongodb+srv://...\n2. includes/config_local.php: define('MONGO_URI', 'mongodb+srv://...');\nGet your connection string from MongoDB Atlas Dashboard.");
+} else {
+    // Clean up the URI - ensure proper format
+    $mongoUri = trim($mongoUri);
+    // Don't strip query parameters - they're important for connection settings
+    // Just ensure URI formatting is correct
+    $mongoUri = rtrim($mongoUri, '/');
 
-// Clean up the URI - ensure proper format
-$mongoUri = trim($mongoUri);
-// Remove query parameters if they cause issues (appName, etc.)
-if (strpos($mongoUri, '?') !== false) {
-    $mongoUri = strtok($mongoUri, '?');
-}
-// Ensure URI ends with / (but not //)
-$mongoUri = rtrim($mongoUri, '/') . '/';
+    try {
+        $mongoConnection = new MongoDB\Client($mongoUri, [
+            'serverSelectionTimeoutMS' => 5000,
+            'connectTimeoutMS' => 10000,
+        ]);
 
-try {
-    $client = new MongoDB\Client($mongoUri, [
-        'serverSelectionTimeoutMS' => 5000,
-    ]);
-
-    $db = $client->cbse_data;
-    $quizCollection = $db->quiz_questions;
-    $resultsCollection = $db->results;
-} catch (Exception $e) {
-    $errorMsg = $e->getMessage();
-    // Don't expose the full URI in error messages for security
-    $displayUri = preg_replace('/(mongodb\+srv:\/\/)([^:]+):([^@]+)@/', '$1***:***@', $mongoUri);
-    die("MongoDB connection failed: " . $errorMsg . "\n\nURI used: " . $displayUri . "\n\nPlease check:\n1. Your MongoDB Atlas cluster is running\n2. Your IP address is whitelisted in MongoDB Atlas\n3. Your connection string is correct in .env file");
+        $db = $mongoConnection->cbse_data;
+        $quizCollection = $db->quiz_questions;
+        $resultsCollection = $db->results;
+    } catch (Exception $e) {
+        error_log("MongoDB connection warning: " . $e->getMessage() . ". App will work with MySQL only.");
+        // MongoDB connection failed, but app can continue with MySQL
+        $mongoConnection = null;
+        $db = null;
+        $quizCollection = null;
+        $resultsCollection = null;
+    }
 }

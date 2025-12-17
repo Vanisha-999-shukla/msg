@@ -1,0 +1,11 @@
+quiz_id,title,subject,class,board,question_id,question_text,option_a,option_b,option_c,option_d,correct_answer,explanation
+math_class_10_1,Algebra Basics,Mathematics,10,CBSE,1,Solve for x: 2x + 5 = 13,x = 2,x = 3,x = 4,x = 5,x = 4,2x + 5 = 13 → 2x = 8 → x = 4
+math_class_10_1,Algebra Basics,Mathematics,10,CBSE,2,What is the value of (3² + 4²)^(1/2)?,5,7,25,49,5,(9 + 16)^(1/2) = 25^(1/2) = 5
+math_class_10_1,Algebra Basics,Mathematics,10,CBSE,3,Factorize: x² - 9,(x - 3)(x + 3),(x - 9)(x + 1),(x - 3)²,(x + 3)²,(x - 3)(x + 3),x² - 9 is a difference of squares
+math_class_10_1,Algebra Basics,Mathematics,10,CBSE,4,If 3x = 27 what is the value of x?,x = 6,x = 9,x = 3,x = 12,x = 9,3x = 27 → x = 27/3 → x = 9
+math_class_10_1,Algebra Basics,Mathematics,10,CBSE,5,Solve: 5(x - 2) = 20,x = 2,x = 4,x = 6,x = 8,x = 6,5(x - 2) = 20 → x - 2 = 4 → x = 6
+science_class_10_1,Physics Fundamentals,Science,10,CBSE,1,What is the SI unit of force?,Newton,Joule,Pascal,Watt,Newton,Force is measured in Newtons (N)
+science_class_10_1,Physics Fundamentals,Science,10,CBSE,2,Define velocity,Speed only,Speed with direction,Distance over time,Displacement,Speed with direction,Velocity is a vector quantity with direction
+science_class_10_1,Physics Fundamentals,Science,10,CBSE,3,What does Newton's First Law state?,F = ma,Objects in motion stay in motion,Energy is conserved,Heat flows from hot to cold,Objects in motion stay in motion,Newton's First Law is the law of inertia
+science_class_10_1,Physics Fundamentals,Science,10,CBSE,4,Calculate: If v = 20 m/s and t = 5s then a = ?,2 m/s²,4 m/s²,5 m/s²,100 m/s²,4 m/s²,a = v/t = 20/5 = 4 m/s²
+science_class_10_1,Physics Fundamentals,Science,10,CBSE,5,What is the formula for kinetic energy?,E = mgh,E = (1/2)mv²,E = Fd,E = Pt,E = (1/2)mv²,Kinetic energy depends on mass and velocity
